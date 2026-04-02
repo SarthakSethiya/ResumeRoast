@@ -1,0 +1,18 @@
+const express= require("express")
+const authRouter= require("./routes/auth.routes")
+const interviewRouter= require("./routes/interview.routes")
+const app= express()
+const cookieParser= require("cookie-parser")
+const cors= require("cors")
+
+app.use(express.json()) //Allows to read data in req.body
+app.use(cookieParser())
+app.use(cors({
+    origin: "http://localhost:5173",
+    credentials: true
+}))
+
+app.use("/api/interview", interviewRouter)
+app.use("/api/auth", authRouter)
+
+module.exports= app
